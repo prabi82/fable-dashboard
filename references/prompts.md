@@ -72,7 +72,7 @@ Derive tokens from their brand. Roll structure. Realistic fake data. Verify in b
 ## Production scope add-on
 
 ```
-Scope: production (Next.js App Router + Tailwind + Auth.js)
+Scope: production (Next.js App Router + Tailwind v4 + Better Auth or Auth.js)
 Follow references/production-nextjs.md after prototype approval.
 Every API route gets a corresponding UI.
 ```
