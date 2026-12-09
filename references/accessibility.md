@@ -15,6 +15,18 @@ failures. These rules are verification-gating, not suggestions.
 - Sidebar nav: arrow-key navigation is a bonus; Tab order must work regardless
 - Tables: sortable headers are `<button>` inside `<th>`, not clickable `<th>`
 
+## Focus not obscured (WCAG 2.2 AA)
+
+Shells and tables often use **sticky** top bars and sticky `<thead>` rows. When a control
+receives keyboard focus, it must not be **entirely** hidden behind author-created sticky
+layers ([SC 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
+
+- On the scrollport (usually `html` or the shell's main scroll container), set
+  `scroll-padding-top` to at least the sticky header height; add `scroll-padding-bottom`
+  if a sticky footer or action bar exists ([technique C43](https://www.w3.org/WAI/WCAG22/Techniques/css/C43)).
+- Tab up and down through nav, widgets, and table controls — no focus stop may sit fully
+  under sticky chrome.
+
 ## Tab-through test (mandatory in Phase 6)
 
 1. Load login. Tab through: logo-skip → email → password → forgot → submit. Every
@@ -23,7 +35,7 @@ failures. These rules are verification-gating, not suggestions.
    controls → table. No dead ends, no invisible stops, no order jumps.
 3. Open any modal/overlay: focus moves in, Escape closes, focus returns.
 
-## Contrast minimums (WCAG AA)
+## Contrast minimums (WCAG 2.2 AA)
 
 | Element | Ratio |
 |---------|-------|
@@ -69,9 +81,14 @@ If the roll produced dark or switchable mode:
 
 ## Touch targets
 
-44×44px minimum for: nav items on mobile, table row actions, form controls on
+WCAG 2.2 **[2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)**
+(AA): pointer targets at least **24×24 CSS pixels** unless spacing, inline, user-agent,
+or essential exceptions apply.
+
+**44×44px** minimum for: nav items on mobile, table row actions, form controls on
 portal/customer-facing views. Density=compact applies to pointer-first admin tools
-only; keep mobile targets large regardless.
+only; keep mobile targets large regardless. Icon-only row actions in compact tables
+still need the 24×24px floor or adequate spacing between targets.
 
 ## RTL (bilingual clients)
 

@@ -37,6 +37,8 @@ Follow `references/accessibility.md` tab-through test:
 - [ ] Dashboard: skip link → nav → actions → widgets → table, no traps
 - [ ] Modal/overlay: focus in, Escape closes, focus returns to trigger
 - [ ] Sort buttons and row actions reachable
+- [ ] Sticky shell/table chrome: no focused control entirely hidden (WCAG 2.2 2.4.11);
+      `scroll-padding` set on the scrollport if needed
 
 ## 3. Contrast audit
 

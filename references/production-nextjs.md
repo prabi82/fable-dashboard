@@ -6,9 +6,16 @@ into Next.js App Router + Tailwind.
 ## Stack
 
 - Next.js App Router (latest stable) — read `node_modules/next/dist/docs/` for
-  current conventions before writing code
-- Tailwind CSS v4, tokens in `globals.css` via `@theme`
-- Auth: NextAuth/Auth.js or the client's provider — never roll your own password auth
+  current conventions before writing code. **Next.js 16+:** Turbopack is the default
+  bundler; `cookies()`, `headers()`, `params`, and `searchParams` are **async-only**
+  ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16)).
+- Tailwind CSS v4 — `@import "tailwindcss"` in `globals.css`, design tokens in `@theme`
+  (keep dashboard token names as CSS custom properties on the document element when they
+  are not Tailwind utilities)
+- Auth: **Better Auth** (preferred for greenfield) or **Auth.js** / the client's existing
+  provider — never roll your own password auth. Auth.js remains maintained for security;
+  new projects are steered toward Better Auth
+  ([migration overview](https://authjs.dev/getting-started/migrate-to-better-auth)).
 - Data: typed API routes or server actions; Prisma if a database is in scope
 - i18n: next-intl if bilingual; RTL via `dir` on `<html>`
 
@@ -16,7 +23,7 @@ into Next.js App Router + Tailwind.
 
 ### 1. Tokens
 
-Prototype `:root` block → `src/app/globals.css` `@theme`. Keep the exact same token
+Prototype CSS custom-property block → `src/app/globals.css` `@theme`. Keep the exact same token
 names so component CSS ports mechanically. Add dark-mode variants if colorMode rolled
 switchable.
 
@@ -41,14 +48,18 @@ small client component.
 | Data table | `components/data-table.tsx` (generic, typed columns) |
 | Status badge | `components/status-badge.tsx` |
 | Empty/loading/error states | `components/states/*.tsx` |
-| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants |
+| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants. **Recharts 3.0.2+:** `accessibilityLayer` is on by default — keep it and re-run keyboard chart checks in Phase 6 |
 
 Every component keeps reading tokens — no hardcoded values introduced in migration.
 
 ### 4. Auth
 
-- Middleware protects `(app)` routes
-- Login page reuses the prototype's archetype and states; wire to real provider
+- **Next.js 16+:** use `proxy.ts` (formerly `middleware.ts`) only for fast optimistic
+  redirects (e.g. missing session cookie). **Authorize in `(app)` layouts or pages**
+  with a validated session (`auth()` / `auth.api.getSession({ headers: await headers() })`)
+  — proxy alone is not sufficient ([Better Auth resource protection](https://authjs.dev/getting-started/migrate-to-better-auth#5-protecting-resources),
+  [Next.js proxy](https://nextjs.org/docs/app/getting-started/proxy)).
+- Login page reuses the prototype's archetype and states; wire to the chosen provider
 - Session-aware shell (user card, sign out)
 
 ### 5. Data layer
