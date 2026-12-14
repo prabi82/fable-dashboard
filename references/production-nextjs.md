@@ -48,7 +48,7 @@ small client component.
 | Data table | `components/data-table.tsx` (generic, typed columns) |
 | Status badge | `components/status-badge.tsx` |
 | Empty/loading/error states | `components/states/*.tsx` |
-| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants. **Recharts 3.0.2+:** `accessibilityLayer` is on by default — keep it and re-run keyboard chart checks in Phase 6 |
+| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants. **Recharts 3.x only** (not 2.x — old lines pulled vulnerable lodash). **3.0.2+:** keep default `accessibilityLayer`; re-run keyboard chart checks in Phase 6. **3.11+:** wrap the app (or chart subtree) in `RechartsThemeProvider` — map `--viz-*` / dashboard tokens onto `graphicalItems`, use `autoTheme` when the roll is switchable dark ([theming](https://recharts.github.io/en-US/guide/theming/)). Multi-series charts: add pattern fills or symbol dots so series meet WCAG 1.4.1 without color alone ([patterns](https://recharts.github.io/en-US/guide/patterns/)). If you render **Sankey** from user-supplied graphs, stay on **3.9.2+** ([release](https://github.com/recharts/recharts/releases/tag/v3.9.2)). Follow `references/dataviz.md` for visible summaries and table alternatives |
 
 Every component keeps reading tokens — no hardcoded values introduced in migration.
 
@@ -91,7 +91,9 @@ it — no orphan endpoints.
 - [ ] Auth flow works end-to-end (login → dashboard → sign out)
 - [ ] Phase 6 verification re-run on built app
 - [ ] Lighthouse: accessibility ≥ 95 on login and dashboard
-- [ ] Bundle: no chart library unless charts demanded it
+- [ ] Bundle: no chart library unless charts demanded it (`next build --analyze`
+      on Next.js 16.5+ to confirm —
+      [Next.js 16.5](https://nextjs.org/blog/next-16-5))
 
 ## Do not migrate blindly
 
