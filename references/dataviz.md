@@ -116,6 +116,12 @@ confirm the chart still reads in greyscale.
   ([SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
   [SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html))
 
+**Tooltips and focus (interactive charts).** When values appear on hover (library
+tooltips, custom popovers), the same content must be available on keyboard focus,
+dismissible without moving focus (usually Escape), and persistent enough to read
+([SC 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)).
+Re-run this after wiring Recharts `Tooltip` or drill-down controls.
+
 ## No-chartjunk rules
 
 Banned: 3D, drop shadows on bars, gradient fills above 20% opacity, background

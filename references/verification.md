@@ -50,8 +50,10 @@ Skip this section only if the dashboard has no charts.
 - [ ] Small datasets have a semantic **data table** alternative (or download for large)
 - [ ] Multi-series charts readable without color (labels, dash, markers, or patterns);
       check greyscale
-- [ ] If Recharts in production: 3.x, `accessibilityLayer` on, theme/patterns per
-      `references/production-nextjs.md`
+- [ ] Interactive chart tooltips: keyboard focus shows the same values; Esc dismisses
+      without trapping focus (WCAG 2.2 1.4.13)
+- [ ] If Recharts in production: 3.x (3.11.3+ when on 3.11 line), `accessibilityLayer`
+      on, theme/patterns per `references/production-nextjs.md`
 
 ## 4. Contrast audit
 
