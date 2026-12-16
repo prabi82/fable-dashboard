@@ -160,5 +160,7 @@ Follow `references/verification.md` completely. Minimum:
 - [ ] Contrast: body text 4.5:1, data labels 4.5:1, large numbers 3:1
 - [ ] All four states designed for at least the primary data region
 - [ ] Tabular numerals on every number column; no banned patterns
+- [ ] Charts (if any): visible summary, non-color encoding, table or download per
+      `references/dataviz.md`
 - [ ] Responsive at 375/768/1440; console clean; reduced-motion respected
 - [ ] Registry appended after ship

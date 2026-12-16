@@ -40,7 +40,22 @@ Follow `references/accessibility.md` tab-through test:
 - [ ] Sticky shell/table chrome: no focused control entirely hidden (WCAG 2.2 2.4.11);
       `scroll-padding` set on the scrollport if needed
 
-## 3. Contrast audit
+## 3. Chart accessibility (gating when charts ship)
+
+Skip this section only if the dashboard has no charts.
+
+- [ ] Primary chart has a **visible plain-language summary** (insight, not "chart shows…")
+- [ ] Assistive tech gets the same takeaway (`aria-labelledby` to the summary or
+      `role="img"` + `aria-label`)
+- [ ] Small datasets have a semantic **data table** alternative (or download for large)
+- [ ] Multi-series charts readable without color (labels, dash, markers, or patterns);
+      check greyscale
+- [ ] Interactive chart tooltips: keyboard focus shows the same values; Esc dismisses
+      without trapping focus (WCAG 2.2 1.4.13)
+- [ ] If Recharts in production: 3.x (3.11.3+ when on 3.11 line), `accessibilityLayer`
+      on, theme/patterns per `references/production-nextjs.md`
+
+## 4. Contrast audit
 
 Spot-check with DevTools or a contrast tool:
 
@@ -51,7 +66,7 @@ Spot-check with DevTools or a contrast tool:
 - [ ] Focus ring visible against all adjacent surfaces
 - [ ] If dark mode rolled: re-check ALL pairs in dark
 
-## 4. States audit
+## 5. States audit
 
 For the PRIMARY data region minimum (all regions ideally):
 
@@ -60,7 +75,7 @@ For the PRIMARY data region minimum (all regions ideally):
 - [ ] Error state specific and recoverable
 - [ ] One region naturally demonstrates its empty state in the shipped demo
 
-## 5. Auth flow audit
+## 6. Auth flow audit
 
 - [ ] Field validation on blur with specific copy
 - [ ] Submit shows loading, disables double-submit
@@ -68,7 +83,7 @@ For the PRIMARY data region minimum (all regions ideally):
 - [ ] Forgot-password path works (in-place swap fine)
 - [ ] Password paste NOT disabled
 
-## 6. Fake data realism
+## 7. Fake data realism
 
 - [ ] Names match client locale; entity IDs consistent format in mono
 - [ ] Numbers internally consistent across KPIs and tables
@@ -76,14 +91,14 @@ For the PRIMARY data region minimum (all regions ideally):
 - [ ] Zero "John Doe", "Item 1", "Lorem ipsum", placeholder@email.com
 - [ ] Currency and date formats match locale
 
-## 7. Console and performance
+## 8. Console and performance
 
 - [ ] DevTools console: zero errors
 - [ ] Animations transform/opacity only; no scroll-event listeners
 - [ ] Reduced-motion: shimmer/count-ups/pulses disabled, final values shown
 - [ ] Fonts load with `font-display: swap`; layout stable after load
 
-## 8. Anti-generic final look
+## 9. Anti-generic final look
 
 Put the dashboard next to a stock admin template screenshot:
 
@@ -92,7 +107,7 @@ Put the dashboard next to a stock admin template screenshot:
 - [ ] Module names in industry vocabulary, not CRUD-generic
 - [ ] No banned patterns (see SKILL.md)
 
-## 9. Defect log and sign-off
+## 10. Defect log and sign-off
 
 Record defects in BRIEF.md format. Fix all critical/medium before closing. Then:
 

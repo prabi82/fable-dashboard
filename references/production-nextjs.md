@@ -6,8 +6,17 @@ into Next.js App Router + Tailwind.
 ## Stack
 
 - Next.js App Router (latest stable) — read `node_modules/next/dist/docs/` for
-  current conventions before writing code. **Next.js 16+:** Turbopack is the default
-  bundler; `cookies()`, `headers()`, `params`, and `searchParams` are **async-only**
+  current conventions before writing code. **Patch before production:** at least
+  `next@16.5.2` (16.5 Active LTS) or `next@15.5.31` (15.5 Maintenance LTS).
+  Next.js 14 has **no** December 2026 security patch — upgrade to a supported line.
+  ([December 2026 security release](https://nextjs.org/blog/december-2026-security-release),
+  [GitHub advisories](https://github.com/vercel/next.js/security/advisories)).
+  Dashboard apps that use `next/image` on user uploads or remote chart assets, or
+  streaming `GET` Route Handlers for live metrics, should treat these patches as
+  required — they address Image Optimization DoS and unbounded `HEAD` allocation on
+  streaming handlers without an explicit bodyless `HEAD` handler.
+- **Next.js 16+:** Turbopack is the default bundler; `cookies()`, `headers()`, `params`,
+  and `searchParams` are **async-only**
   ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16)).
 - Tailwind CSS v4 — `@import "tailwindcss"` in `globals.css`, design tokens in `@theme`
   (keep dashboard token names as CSS custom properties on the document element when they
@@ -48,7 +57,7 @@ small client component.
 | Data table | `components/data-table.tsx` (generic, typed columns) |
 | Status badge | `components/status-badge.tsx` |
 | Empty/loading/error states | `components/states/*.tsx` |
-| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants. **Recharts 3.0.2+:** `accessibilityLayer` is on by default — keep it and re-run keyboard chart checks in Phase 6 |
+| Charts | `components/charts/*.tsx` — keep inline SVG or add a lib only if data warrants. **Recharts 3.x only** (not 2.x — old lines pulled vulnerable lodash). **3.0.2+:** keep default `accessibilityLayer`; re-run keyboard chart checks in Phase 6. **3.11+** (prefer **3.11.3+** for keyboard/a11y fixes): wrap the app (or chart subtree) in `RechartsThemeProvider` — map `--viz-*` / dashboard tokens onto `graphicalItems`, use `autoTheme` when the roll is switchable dark ([theming](https://recharts.github.io/en-US/guide/theming/)). Multi-series charts: add pattern fills or symbol dots so series meet WCAG 1.4.1 without color alone ([patterns](https://recharts.github.io/en-US/guide/patterns/)). If you render **Sankey** from user-supplied graphs, stay on **3.9.2+** ([release](https://github.com/recharts/recharts/releases/tag/v3.9.2)). Follow `references/dataviz.md` for visible summaries and table alternatives |
 
 Every component keeps reading tokens — no hardcoded values introduced in migration.
 
@@ -87,11 +96,14 @@ it — no orphan endpoints.
 
 ### 8. Verify production build
 
+- [ ] `next` at **16.5.2+** or **15.5.31+** (not 14.x)
 - [ ] `npm run build` clean
 - [ ] Auth flow works end-to-end (login → dashboard → sign out)
 - [ ] Phase 6 verification re-run on built app
 - [ ] Lighthouse: accessibility ≥ 95 on login and dashboard
-- [ ] Bundle: no chart library unless charts demanded it
+- [ ] Bundle: no chart library unless charts demanded it (`next build --analyze`
+      on Next.js 16.5+ to confirm —
+      [Next.js 16.5](https://nextjs.org/blog/next-16-5))
 
 ## Do not migrate blindly
 

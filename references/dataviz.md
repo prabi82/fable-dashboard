@@ -86,10 +86,41 @@ Same polyline at 90×24, `stroke-width: 1`, no axes, inline with the number it s
 
 ## Accessibility
 
-- Every chart: `role="img"` + `aria-label` stating the takeaway, not just the title
-  ("Revenue up 9% over 30 days" beats "Revenue chart")
-- Never encode meaning by color alone — pair with position, label, or icon
-- Contrast: series lines 3:1 against surface minimum
+Charts must satisfy WCAG 2.2 AA for non-text content and use of color
+([SC 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html),
+[SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
+
+**Plain-language summary (visible).** Above or below every non-trivial chart, write
+one or two sentences with the insight in the industry's voice — not a description
+of the drawing ("line goes up") but what the data means
+([NSW Digital Design System — charts](https://designsystem.nsw.gov.au/methods/charts-and-graphs.html)).
+
+**Text alternative for assistive tech.** The summary can be referenced from the
+chart with `aria-labelledby` pointing at its element id; otherwise use `role="img"`
++ `aria-label` with the same takeaway text. Screen reader users should hear the
+insight without guessing from axes alone.
+
+**Data table.** For small datasets (roughly ≤12 points or ≤6 categories), include a
+semantic `<table>` with `<th scope="col|row">` beside or below the chart — real
+markup, not an image
+([technique H51](https://www.w3.org/WAI/WCAG22/Techniques/html/H51)).
+For larger series, the summary plus a "Download data" action is enough; do not hide
+the only copy of the numbers behind a disclosure toggle.
+
+**Beyond color.** Never encode meaning by color alone — pair with position, direct
+labels, **stroke dash styles**, **distinct marker shapes** on lines, or SVG
+hatching. Multi-series prototypes: alternate `stroke-dasharray` and node shapes;
+confirm the chart still reads in greyscale.
+
+- Contrast: chart text and labels 4.5:1; series marks 3:1 against adjacent colors
+  ([SC 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
+  [SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html))
+
+**Tooltips and focus (interactive charts).** When values appear on hover (library
+tooltips, custom popovers), the same content must be available on keyboard focus,
+dismissible without moving focus (usually Escape), and persistent enough to read
+([SC 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html)).
+Re-run this after wiring Recharts `Tooltip` or drill-down controls.
 
 ## No-chartjunk rules
 
